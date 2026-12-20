@@ -98,3 +98,39 @@ openapi-generator-cli generate -i v3/api-docs -g python -o sdk/python
 # TypeScript
 openapi-generator-cli generate -i v3/api-docs -g typescript-fetch -o sdk/ts
 ```
+
+
+## Mobile Push Notifications
+
+browser supports APNs (iOS) + FCM (Android).
+
+### Configure
+```yaml
+repo:
+  push:
+    apns:
+      team-id: ABCDE12345
+      key-id: 67890ABCDE
+      private-key: ${APNS_PRIVATE_KEY_PATH}
+      topic: com.example.browser
+    fcm:
+      server-key: ${FCM_SERVER_KEY}
+```
+
+### Send
+```java
+pushService.send(PushMessage.builder()
+    .userIds(List.of("user-42", "user-43"))
+    .title("New message")
+    .body("Alice sent you a message")
+    .data(Map.of("deepLink", "/messages/thread-7"))
+    .build());
+```
+
+### Rate Limits
+| Provider | Daily | Per Request |
+|----------|-------|-------------|
+| APNs | Unlimited | 5000 |
+| FCM | Unlimited | 500 |
+
+Use Firebase Admin SDK for Android — more reliable than raw FCM HTTP.

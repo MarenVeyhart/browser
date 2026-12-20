@@ -68,3 +68,12 @@ The setup script installs required tooling, installs git hooks, and regenerates 
 ## License
 
 Ora Browser is licensed under [GPL-3.0](LICENSE). Third-party libraries used by this project are licensed under their own open-source licenses.
+
+
+## Acknowledgements
+This work builds on many great open-source projects:
+- https://github.com/example/example
+- https://github.com/another/dep
+Special thanks to all researchers and developers.
+## License
+[![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)

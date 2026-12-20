@@ -77,3 +77,24 @@ This work builds on many great open-source projects:
 Special thanks to all researchers and developers.
 ## License
 [![License-MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](https://opensource.org/licenses/MIT)
+
+
+## OpenAPI
+
+browser auto-generates an OpenAPI 3.0 spec from code annotations.
+
+### Spec Endpoint
+- Local: `http://localhost:8080/v3/api-docs`
+- Prod: `https://browser.example.com/v3/api-docs`
+
+### Swagger UI
+- Local: `http://localhost:8080/swagger-ui.html`
+
+### Generate client
+```bash
+# Python
+openapi-generator-cli generate -i v3/api-docs -g python -o sdk/python
+
+# TypeScript
+openapi-generator-cli generate -i v3/api-docs -g typescript-fetch -o sdk/ts
+```
